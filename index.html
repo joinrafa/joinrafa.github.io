@@ -3,154 +3,198 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Blog Técnico | Desarrollador de Software</title>
-    <!-- Incluimos Tailwind CSS para estilos rápidos y modernos -->
+    <title>joinrafa | Index</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Lora para el look "Index" y Inter para el cuerpo -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'system-ui', 'sans-serif'],
-                        mono: ['Fira Code', 'monospace'],
+                        serif: ['Lora', 'serif'],
                     },
                     colors: {
-                        brand: {
-                            50: '#f0fdfa',
-                            500: '#14b8a6', // Teal
-                            600: '#0d9488',
-                            900: '#134e4a',
-                        }
+                        dark: '#000000',
+                        muted: '#888888',
+                        border: '#1a1a1a'
                     }
                 }
             }
         }
     </script>
-    <!-- Fuente Inter para mejor legibilidad -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; }
-        .code-font { font-family: 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', monospace; }
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .serif-heading {
+            font-family: 'Lora', serif;
+        }
+        /* Estilo para los enlaces de navegación */
+        .nav-link {
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 500;
+            color: #888888;
+            transition: color 0.2s ease;
+        }
+        .nav-link:hover {
+            color: #ffffff;
+        }
+        /* Línea decorativa sutil */
+        .separator {
+            border-bottom: 1px solid #1a1a1a;
+        }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-800 antialiased min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col">
 
     <!-- Navegación Superior -->
-    <header class="bg-white border-b border-gray-200 sticky top-0 z-10">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <!-- Logo / Nombre -->
-                <a href="#" class="flex items-center gap-2 text-xl font-bold text-gray-900 hover:text-brand-600 transition-colors">
-                    <svg class="w-6 h-6 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-                    <span>dev.log</span>
-                </a>
-                
-                <!-- Menú -->
-                <nav class="hidden md:flex space-x-8">
-                    <a href="#" class="text-gray-600 hover:text-brand-600 font-medium transition-colors">Artículos</a>
-                    <a href="#" class="text-gray-600 hover:text-brand-600 font-medium transition-colors">Proyectos</a>
-                    <a href="#" class="text-gray-600 hover:text-brand-600 font-medium transition-colors">Sobre mí</a>
-                </nav>
-            </div>
+    <header class="w-full py-8 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            
+            <!-- Logo: Red Neuronal Minimalista -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-8 h-8 border border-white flex items-center justify-center rounded-sm group-hover:bg-white group-hover:text-black transition-all">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <!-- Nodos (3 puntos) -->
+                        <circle cx="12" cy="7" r="1.5" fill="currentColor"/>
+                        <circle cx="7" cy="17" r="1.5" fill="currentColor"/>
+                        <circle cx="17" cy="17" r="1.5" fill="currentColor"/>
+                        <!-- Conexiones -->
+                        <path d="M11 8.5L8 15.5" stroke="currentColor" stroke-opacity="0.5"/>
+                        <path d="M13 8.5L16 15.5" stroke="currentColor" stroke-opacity="0.5"/>
+                        <path d="M8.5 17H15.5" stroke="currentColor" stroke-opacity="0.5"/>
+                    </svg>
+                </div>
+                <span class="text-xs font-bold tracking-[0.2em] uppercase">joinrafa</span>
+            </a>
+
+            <!-- Menú derecho -->
+            <nav class="flex items-center gap-6 md:gap-8">
+                <div class="hidden sm:flex items-center bg-zinc-900 px-3 py-1.5 rounded border border-zinc-800 gap-4 cursor-text">
+                    <span class="text-[10px] text-zinc-500 uppercase font-bold tracking-widest">Search</span>
+                    <span class="text-[10px] bg-zinc-800 text-zinc-400 px-1 rounded">⌘ K</span>
+                </div>
+                <a href="#" class="nav-link text-white border-b border-white pb-1">Blog</a>
+                <a href="#" class="nav-link">Projects</a>
+                <a href="#" class="nav-link">Newsletter</a>
+                <a href="#" class="nav-link">About Me</a>
+            </nav>
         </div>
     </header>
 
-    <!-- Contenido Principal -->
-    <main class="flex-grow max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
-        
-        <!-- Sección Hero / Presentación -->
-        <section class="mb-16">
-            <h1 class="text-4xl sm:text-5xl font-bold text-gray-900 mb-4 tracking-tight">
-                Hola, soy <span class="text-brand-600">Tu Nombre</span>.
-            </h1>
-            <p class="text-xl text-gray-600 leading-relaxed mb-6 max-w-2xl">
-                Soy desarrollador de software apasionado por crear arquitecturas limpias, optimizar el rendimiento y aprender nuevas tecnologías. Aquí escribo sobre mis experiencias y código.
-            </p>
-            <div class="flex gap-4">
-                <a href="#articulos" class="bg-brand-600 text-white px-6 py-2 rounded-md font-medium hover:bg-brand-500 transition-colors shadow-sm">
-                    Leer Artículos
-                </a>
-                <a href="https://github.com/tu-usuario" target="_blank" rel="noopener noreferrer" class="bg-white border border-gray-300 text-gray-700 px-6 py-2 rounded-md font-medium hover:bg-gray-50 transition-colors shadow-sm flex items-center gap-2">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                    GitHub
-                </a>
-            </div>
-        </section>
+    <!-- Título Principal (Hero) -->
+    <main class="flex-grow max-w-7xl mx-auto px-6 md:px-12 w-full pt-20">
+        <h1 class="serif-heading text-6xl md:text-8xl mb-24">Index</h1>
 
-        <!-- Sección de Artículos -->
-        <section id="articulos">
-            <h2 class="text-2xl font-bold text-gray-900 mb-8 border-b border-gray-200 pb-2">Últimos Artículos</h2>
+        <!-- Lista de Artículos (Layout Philschmid) -->
+        <div class="space-y-24">
             
-            <div class="space-y-8">
-                
-                <!-- Artículo 1 -->
-                <article class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow group">
-                    <div class="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4 mb-2">
-                        <time datetime="2023-10-25" class="text-sm text-gray-500 font-medium">25 de Octubre, 2023</time>
-                        <div class="flex gap-2">
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-brand-50 text-brand-600">DevOps</span>
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-600">GitHub</span>
-                        </div>
-                    </div>
-                    <a href="#" class="block">
-                        <h3 class="text-xl font-bold text-gray-900 group-hover:text-brand-600 transition-colors mb-2">
-                            Cómo configurar tu blog en GitHub Pages con un dominio personalizado
-                        </h3>
-                        <p class="text-gray-600 mb-4 line-clamp-2">
-                            Paso a paso sobre cómo publicar tu sitio web estático de forma gratuita usando GitHub Pages. Configuración de repositorios, DNS y buenas prácticas.
-                        </p>
-                    </a>
-                    <a href="#" class="text-brand-600 font-medium hover:text-brand-700 flex items-center gap-1 text-sm">
-                        Leer artículo completo <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-                    </a>
-                </article>
+            <!-- Grupo: 2026 Mayo -->
+            <section class="flex flex-col md:flex-row gap-8 md:gap-0">
+                <div class="md:w-1/4">
+                    <h2 class="text-muted text-sm font-medium tracking-tight">2026 May</h2>
+                </div>
+                <div class="md:w-3/4 pb-12 separator">
+                    <article class="group">
+                        <a href="#" class="block">
+                            <h3 class="text-lg md:text-xl font-medium mb-1 group-hover:text-zinc-400 transition-colors">
+                                Cómo los Agentes gestionan a otros Agentes: Cuatro patrones de sub-agentes en 2026
+                            </h3>
+                            <div class="flex flex-wrap items-center gap-2 text-xs text-muted">
+                                <time datetime="2026-05-05">Mayo 5, 2026</time>
+                                <span>—</span>
+                                <span class="hover:text-white cursor-pointer transition-colors">Agents</span>
+                                <span class="hover:text-white cursor-pointer transition-colors">Subagents</span>
+                                <span class="hover:text-white cursor-pointer transition-colors">Architecture</span>
+                                <span class="hover:text-white cursor-pointer transition-colors">Education</span>
+                            </div>
+                        </a>
+                    </article>
+                </div>
+            </section>
 
-                <!-- Artículo 2 -->
-                <article class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow group">
-                    <div class="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4 mb-2">
-                        <time datetime="2023-09-12" class="text-sm text-gray-500 font-medium">12 de Septiembre, 2023</time>
-                        <div class="flex gap-2">
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-50 text-yellow-600">JavaScript</span>
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-50 text-purple-600">Frontend</span>
-                        </div>
-                    </div>
-                    <a href="#" class="block">
-                        <h3 class="text-xl font-bold text-gray-900 group-hover:text-brand-600 transition-colors mb-2">
-                            Entendiendo el Event Loop de JavaScript
-                        </h3>
-                        <p class="text-gray-600 mb-4 line-clamp-2">
-                            Una inmersión profunda en cómo JavaScript maneja la asincronía bajo el capó. Promesas, Callbacks y la pila de ejecución explicados con diagramas sencillos.
-                        </p>
-                    </a>
-                    <a href="#" class="text-brand-600 font-medium hover:text-brand-700 flex items-center gap-1 text-sm">
-                        Leer artículo completo <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-                    </a>
-                </article>
+            <!-- Grupo: 2026 Abril -->
+            <section class="flex flex-col md:flex-row gap-8 md:gap-0">
+                <div class="md:w-1/4">
+                    <h2 class="text-muted text-sm font-medium tracking-tight">2026 April</h2>
+                </div>
+                <div class="md:w-3/4 space-y-12">
+                    
+                    <!-- Artículo A1 -->
+                    <article class="group">
+                        <a href="#" class="block">
+                            <h3 class="text-lg md:text-xl font-medium mb-1 group-hover:text-zinc-400 transition-colors">
+                                Cómo usar Deep Research con la API de Gemini
+                            </h3>
+                            <div class="flex flex-wrap items-center gap-2 text-xs text-muted">
+                                <time datetime="2026-04-29">Abril 29, 2026</time>
+                                <span>—</span>
+                                <span class="hover:text-white cursor-pointer transition-colors">Agents</span>
+                                <span class="hover:text-white cursor-pointer transition-colors">MCP</span>
+                                <span class="hover:text-white cursor-pointer transition-colors">Gemini</span>
+                            </div>
+                        </a>
+                    </article>
 
-            </div>
-        </section>
+                    <!-- Artículo A2 -->
+                    <article class="group">
+                        <a href="#" class="block">
+                            <h3 class="text-lg md:text-xl font-medium mb-1 group-hover:text-zinc-400 transition-colors">
+                                Uso correcto de servidores MCP con tus Agentes de IA
+                            </h3>
+                            <div class="flex flex-wrap items-center gap-2 text-xs text-muted">
+                                <time datetime="2026-04-27">Abril 27, 2026</time>
+                                <span>—</span>
+                                <span class="hover:text-white cursor-pointer transition-colors">Agents</span>
+                                <span class="hover:text-white cursor-pointer transition-colors">MCP</span>
+                                <span class="hover:text-white cursor-pointer transition-colors">Education</span>
+                            </div>
+                        </a>
+                    </article>
+
+                    <!-- Artículo A3 -->
+                    <article class="group">
+                        <a href="#" class="block">
+                            <h3 class="text-lg md:text-xl font-medium mb-1 group-hover:text-zinc-400 transition-colors">
+                                8 consejos para escribir Agent Skills
+                            </h3>
+                            <div class="flex flex-wrap items-center gap-2 text-xs text-muted">
+                                <time datetime="2026-04-13">Abril 13, 2026</time>
+                                <span>—</span>
+                                <span class="hover:text-white cursor-pointer transition-colors">Agents</span>
+                                <span class="hover:text-white cursor-pointer transition-colors">Skills</span>
+                                <span class="hover:text-white cursor-pointer transition-colors">Education</span>
+                            </div>
+                        </a>
+                    </article>
+
+                </div>
+            </section>
+
+        </div>
     </main>
 
     <!-- Footer -->
-    <footer class="bg-white border-t border-gray-200 mt-12">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row justify-between items-center gap-4">
-            <p class="text-gray-500 text-sm">
-                &copy; <span id="year"></span> Tu Nombre. Construido con <a href="https://pages.github.com/" class="text-brand-600 hover:underline">GitHub Pages</a>.
+    <footer class="max-w-7xl mx-auto px-6 md:px-12 py-20 w-full">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-8 border-t border-zinc-900 pt-12">
+            <p class="text-xs text-muted tracking-wide uppercase">
+                &copy; <span id="year"></span> joinrafa. Built with neural nodes.
             </p>
-            <div class="flex gap-6">
-                <a href="#" class="text-gray-400 hover:text-gray-900">
-                    <span class="sr-only">Twitter</span>
-                    <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"></path></svg>
-                </a>
-                <a href="#" class="text-gray-400 hover:text-gray-900">
-                    <span class="sr-only">LinkedIn</span>
-                    <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd"></path></svg>
-                </a>
+            <div class="flex gap-8">
+                <a href="#" class="nav-link lowercase">twitter</a>
+                <a href="#" class="nav-link lowercase">github</a>
+                <a href="#" class="nav-link lowercase">linkedin</a>
             </div>
         </div>
     </footer>
 
-    <!-- Script para actualizar el año del copyright automáticamente -->
     <script>
         document.getElementById('year').textContent = new Date().getFullYear();
     </script>
